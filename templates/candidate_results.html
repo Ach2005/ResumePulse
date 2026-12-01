@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumePulse - Analysis Results</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #171b28, #202536);
+            color: #f5f5f5;
+            min-height: 100vh;
+            padding: 35px 28px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+        }
+
+        .back-btn {
+            display: inline-block;
+            color: #8de0ce;
+            text-decoration: none;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .back-btn:hover {
+            text-decoration: underline;
+        }
+
+        .score-card {
+            background: linear-gradient(135deg, #76d0bd, #36aaa9);
+            color: #111;
+            border-radius: 0 0 25px 25px;
+            padding: 35px;
+            text-align: center;
+            margin-bottom: 35px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        .score {
+            font-size: 72px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .score-label {
+            font-size: 18px;
+            letter-spacing: 4px;
+            font-weight: bold;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 30px;
+        }
+
+        .metric-card {
+            background: #23283a;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .metric-value {
+            color: #82d8c3;
+            font-size: 30px;
+            font-weight: bold;
+            margin-bottom: 12px;
+        }
+
+        .metric-label {
+            color: #aeb3c2;
+            font-size: 14px;
+            letter-spacing: 1.5px;
+        }
+
+        .section {
+            background: #23283a;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .section h2 {
+            color: #82d8c3;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .role-card {
+            background: #1c2130;
+            border-left: 5px solid #82d8c3;
+            border-radius: 10px;
+            padding: 18px;
+        }
+
+        .role-name {
+            font-size: 24px;
+            font-weight: bold;
+            color: #82d8c3;
+            margin-bottom: 8px;
+        }
+
+        .role-text {
+            color: #aeb3c2;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill {
+            background: #30374b;
+            color: #e8eaf0;
+            padding: 8px 13px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+
+        .matched {
+            border: 1px solid #82d8c3;
+        }
+
+        .missing {
+            border: 1px solid #e09b9b;
+        }
+
+        .suggestion {
+            background: #1c2130;
+            border-left: 5px solid #82d8c3;
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 14px;
+        }
+
+        .suggestion:last-child {
+            margin-bottom: 0;
+        }
+
+        .suggestion-title {
+            color: #82d8c3;
+            font-size: 17px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .suggestion-text {
+            color: #aeb3c2;
+            line-height: 1.6;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #82d8c3;
+            color: #111;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+        }
+
+        @media (max-width: 750px) {
+            .metrics {
+                grid-template-columns: 1fr;
+            }
+
+            .score {
+                font-size: 55px;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <a href="/candidate" class="back-btn">← Back to Dashboard</a>
+
+    <!-- Overall Score -->
+    <div class="score-card">
+        <div class="score">{{ "%.1f"|format(analysis.final_score) }}%</div>
+        <div class="score-label">OVERALL MATCH SCORE</div>
+    </div>
+
+    <!-- Main Metrics -->
+    <div class="metrics">
+
+        <div class="metric-card">
+            <div class="metric-value">
+                {{ "%.1f"|format(analysis.semantic_score) }}%
+            </div>
+            <div class="metric-label">SEMANTIC MATCH</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-value">
+                {{ "%.1f"|format(analysis.keyword_score) }}%
+            </div>
+            <div class="metric-label">TECHNICAL SKILL MATCH</div>
+        </div>
+
+        <div class="metric-card">
+            <div class="metric-value">
+                {{ analysis.job_analysis.category if analysis.job_analysis else "Not detected" }}
+            </div>
+            <div class="metric-label">JOB CATEGORY</div>
+        </div>
+
+    </div>
+
+    <!-- Best Matched Role -->
+    <div class="section">
+        <h2>🎯 Best Matched Role</h2>
+
+        {% if analysis.suitable_roles %}
+            {% for role in analysis.suitable_roles[:3] %}
+                <div class="role-card" style="margin-bottom: 12px;">
+                    <div class="role-name">{{ role.role }}</div>
+                    <div class="role-text">
+                        Skill alignment: {{ role.score }}%
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="role-card">
+                <div class="role-name">Role detection based on skills</div>
+                <div class="role-text">
+                    No specific role could be determined from the detected skills.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+        <h2>🛠 Technical Skills</h2>
+
+        <h3 style="color:#ddd; margin-bottom:12px;">Matched Skills</h3>
+
+        <div class="skills">
+            {% for skill in analysis.matched_skills %}
+                <span class="skill matched">{{ skill }}</span>
+            {% else %}
+                <span class="role-text">No matched skills detected.</span>
+            {% endfor %}
+        </div>
+
+        <h3 style="color:#ddd; margin:25px 0 12px;">Missing Skills</h3>
+
+        <div class="skills">
+            {% for skill in analysis.missing_skills %}
+                <span class="skill missing">{{ skill }}</span>
+            {% else %}
+                <span class="role-text">
+                    No major missing technical skills detected.
+                </span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Improvement Suggestions -->
+    <div class="section">
+        <h2>📈 Improvement Suggestions</h2>
+
+        {% for suggestion in suggestions %}
+            <div class="suggestion">
+
+                <div class="suggestion-title">
+                    {{ suggestion.title }}
+                </div>
+
+                <div class="suggestion-text">
+                    {{ suggestion.description }}
+                </div>
+
+            </div>
+        {% else %}
+            <div class="suggestion">
+                <div class="suggestion-title">
+                    Strong Resume Alignment
+                </div>
+
+                <div class="suggestion-text">
+                    Your resume shows good alignment with the selected job description.
+                    Continue strengthening the skills mentioned in the job requirements.
+                </div>
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+        <a href="/candidate" class="btn">Analyze Another Resume</a>
+        <a href="/candidate/jobs" class="btn">Find Matching Jobs</a>
+    </div>
+
+</div>
+
+</body>
+</html>

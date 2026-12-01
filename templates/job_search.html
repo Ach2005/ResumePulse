@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Find Jobs - ResumePulse</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f5f7fb;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #101828;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 70px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            color: #667085;
+            font-size: 17px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px;
+            box-shadow:
+                0 8px 30px rgba(
+                    16,
+                    24,
+                    40,
+                    0.08
+                );
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d0d5dd;
+            border-radius: 10px;
+            font-size: 15px;
+            background: white;
+        }
+
+        input[type="file"] {
+            cursor: pointer;
+        }
+
+        .hint {
+            margin-top: 8px;
+            color: #667085;
+            font-size: 13px;
+        }
+
+        .error {
+            background: #fef3f2;
+            color: #b42318;
+            padding: 14px;
+            border-radius: 10px;
+            margin-bottom: 22px;
+            font-weight: 600;
+        }
+
+        .button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #111827;
+            color: white;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .button:hover {
+            background: #1f2937;
+        }
+
+        .info {
+            margin-top: 25px;
+            padding: 18px;
+            background: #eff8ff;
+            color: #175cd3;
+            border-radius: 10px;
+            line-height: 1.6;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #475467;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+
+        <h1>Find Your Jobs</h1>
+
+        <p>
+            Upload your resume and choose a location to find
+            relevant job opportunities.
+        </p>
+
+    </div>
+
+
+    <div class="card">
+
+        {% if error %}
+
+            <div class="error">
+                {{ error }}
+            </div>
+
+        {% endif %}
+
+
+        <form
+            method="POST"
+            action="/candidate/jobs"
+            enctype="multipart/form-data"
+        >
+
+            <!-- RESUME -->
+
+            <div class="form-group">
+
+                <label for="resume">
+                    Upload Resume
+                </label>
+
+                <input
+                    type="file"
+                    id="resume"
+                    name="resume"
+                    accept=".pdf,.doc,.docx"
+                    required
+                >
+
+                <div class="hint">
+                    Upload your latest resume in PDF or Word format.
+                </div>
+
+            </div>
+
+
+            <!-- LOCATION -->
+
+            <div class="form-group">
+
+                <label for="location">
+                    Preferred Location
+                </label>
+
+                <input
+                    type="text"
+                    id="location"
+                    name="location"
+                    placeholder="e.g. Pune, Bangalore, Mumbai"
+                    value="{{ location or '' }}"
+                    required
+                >
+
+                <div class="hint">
+                    City jobs plus relevant Remote opportunities
+                    will be considered.
+                </div>
+
+            </div>
+
+
+            <!-- BUTTON -->
+
+            <button
+                type="submit"
+                class="button"
+            >
+                Find Matching Jobs
+            </button>
+
+        </form>
+
+
+        <div class="info">
+
+            <strong>How it works</strong><br>
+
+            ResumePulse extracts your skills, identifies suitable
+            roles, searches current job listings, and ranks jobs
+            according to your resume and selected location.
+
+        </div>
+
+
+        <a
+            href="/candidate"
+            class="back"
+        >
+            ← Back to Resume Analysis
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>

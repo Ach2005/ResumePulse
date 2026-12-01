@@ -1,0 +1,37 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Private resume uploads
+uploads/
+
+# Training datasets and private data
+*.csv
+*.xlsx
+*.xls
+
+# Model files
+bert_model.joblib
+bert_model_baseline.joblib
+bert_tokenizer_baseline.joblib
+resume_classifier_baseline.joblib
+
+# Secrets
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+.pytest_cache/
+.mypy_cache/
+
+# IDE
+.vscode/
+.idea/

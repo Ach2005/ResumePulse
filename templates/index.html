@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeAI Pro - Advanced Resume Analysis Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@300;400;500;600;700;800&display=swap');
+
+        :root {
+            --primary: #7fd1b9;
+            --primary-dark: #3aafa9;
+            --secondary: #ff6b9d;
+            --accent: #ffd166;
+            --dark: #0c0c0c;
+            --dark-light: #1a1a2e;
+            --darker: #16213e;
+            --text: #e0e6ed;
+            --text-light: #b3bac9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark) 0%, var(--dark-light) 50%, var(--darker) 100%);
+            font-family: 'Exo 2', sans-serif;
+            color: var(--text);
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .bg-circle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(127, 209, 185, 0.1) 0%, transparent 70%);
+            animation: float 20s infinite linear;
+        }
+
+        .bg-circle:nth-child(1) {
+            width: 80vh;
+            height: 80vh;
+            top: -30vh;
+            left: -20vh;
+            animation-delay: 0s;
+        }
+
+        .bg-circle:nth-child(2) {
+            width: 60vh;
+            height: 60vh;
+            bottom: -20vh;
+            right: -10vh;
+            animation-delay: -5s;
+            background: radial-gradient(circle, rgba(255, 107, 157, 0.08) 0%, transparent 70%);
+        }
+
+        .bg-circle:nth-child(3) {
+            width: 40vh;
+            height: 40vh;
+            top: 40%;
+            left: 60%;
+            animation-delay: -10s;
+            background: radial-gradient(circle, rgba(255, 209, 102, 0.08) 0%, transparent 70%);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            33% {
+                transform: translate(30px, -50px) rotate(120deg);
+            }
+            66% {
+                transform: translate(-20px, 20px) rotate(240deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: particle-float 8s infinite linear;
+            opacity: 0;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .logo-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-right: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(127, 209, 185, 0.3);
+        }
+
+        .tagline {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        /* Stats Section */
+        .stats {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+ /* Feature Highlights Section (the 4 cards at the top) */
+.feature-highlights {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 60px;
+}
+
+.feature-highlight-card {
+    background: rgba(35, 40, 58, 0.7);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 25px 20px;
+    text-align: center;
+    min-width: 160px;
+    border: 1px solid rgba(127, 209, 185, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    flex: 1;
+}
+
+.feature-highlight-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, #7fd1b9, #3aafa9);
+}
+
+.feature-highlight-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    border-color: rgba(127, 209, 185, 0.3);
+}
+
+.feature-highlight-value {
+    font-size: 1.3rem;
+    font-weight: 700;
+    font-family: 'Orbitron', monospace;
+    color: #7fd1b9;
+    margin-bottom: 8px;
+}
+
+.feature-highlight-label {
+    font-size: 0.9rem;
+    color: #b3bac9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+@media (max-width: 768px) {
+    .feature-highlights {
+        gap: 15px;
+    }
+
+    .feature-highlight-card {
+        min-width: 140px;
+        padding: 20px 15px;
+        flex: 0 1 calc(50% - 15px);
+    }
+
+    .feature-highlight-value {
+        font-size: 1.1rem;
+    }
+}
+
+        .stat-card {
+            background: rgba(35, 40, 58, 0.7);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            min-width: 180px;
+            border: 1px solid rgba(127, 209, 185, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border-color: rgba(127, 209, 185, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Orbitron', monospace;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Role Selection */
+        .role-selection {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .role-card {
+            background: rgba(30, 34, 44, 0.8);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 2px solid rgba(127, 209, 185, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(127, 209, 185, 0.1), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .role-card:hover::before {
+            left: 100%;
+        }
+
+        .role-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .role-card:hover .role-icon {
+            transform: scale(1.2);
+        }
+
+        .role-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 1px;
+        }
+
+        .role-description {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .role-features {
+            text-align: left;
+            margin-bottom: 25px;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .feature i {
+            color: var(--primary);
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .role-cta {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--dark);
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .role-card:hover .role-cta {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Features Section */
+        .features {
+            margin-bottom: 60px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            font-family: 'Orbitron', monospace;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: rgba(35, 40, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(127, 209, 185, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(127, 209, 185, 0.3);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .feature-card-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text);
+        }
+
+        .feature-card-desc {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin-bottom: 60px;
+        }
+
+        .testimonial-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: rgba(35, 40, 58, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: var(--dark);
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(127, 209, 185, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer-text {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(127, 209, 185, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .role-selection {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                gap: 15px;
+            }
+
+            .stat-card {
+                min-width: 140px;
+                padding: 20px 15px;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+        <div class="bg-circle"></div>
+    </div>
+
+    <!-- Floating Particles -->
+    <div class="particles" id="particles-container"></div>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">🤖</div>
+                <div class="logo-text">ResumePulse</div>
+            </div>
+            <div class="tagline">Revolutionizing Recruitment with Artificial Intelligence</div>
+            <div class="subtitle">Leverage cutting-edge AI technology to analyze resumes, match candidates, and optimize career opportunities with unprecedented accuracy.</div>
+        </header>
+
+        <!-- Stats -->
+<!-- Feature Highlights -->
+<section class="feature-highlights">
+    <div class="feature-highlight-card animate-on-scroll">
+        <div class="feature-highlight-value">AI-Powered</div>
+        <div class="feature-highlight-label">Semantic Analysis</div>
+    </div>
+    <div class="feature-highlight-card animate-on-scroll">
+        <div class="feature-highlight-value">Multi-Format</div>
+        <div class="feature-highlight-label">PDF & DOCX Support</div>
+    </div>
+    <div class="feature-highlight-card animate-on-scroll">
+        <div class="feature-highlight-value">Smart Ranking</div>
+        <div class="feature-highlight-label">Candidate Prioritization</div>
+    </div>
+    <div class="feature-highlight-card animate-on-scroll">
+        <div class="feature-highlight-value">Category</div>
+        <div class="feature-highlight-label">Skill Classification</div>
+    </div>
+</section>
+
+        <!-- Role Selection -->
+        <section class="role-selection">
+            <a href="/recruiter" class="role-card animate-on-scroll">
+                <div class="role-icon">👔</div>
+                <h2 class="role-title">RECRUITER MODE</h2>
+                <p class="role-description">Streamline your hiring process with AI-powered candidate screening and ranking.</p>
+
+                <div class="role-features">
+                    <div class="feature"><i class="fas fa-check"></i> Multi-resume batch processing</div>
+                    <div class="feature"><i class="fas fa-check"></i> Smart candidate ranking</div>
+                    <div class="feature"><i class="fas fa-check"></i> Detailed matching analytics</div>
+                    <div class="feature"><i class="fas fa-check"></i> Skill gap analysis</div>
+                </div>
+
+                <div class="role-cta">Access Recruiter Tools</div>
+            </a>
+
+            <a href="/candidate" class="role-card animate-on-scroll">
+                <div class="role-icon">🎯</div>
+                <h2 class="role-title">CANDIDATE MODE</h2>
+                <p class="role-description">Optimize your resume for specific job opportunities with personalized AI feedback.</p>
+
+                <div class="role-features">
+                    <div class="feature"><i class="fas fa-check"></i> Resume-Job matching score</div>
+                    <div class="feature"><i class="fas fa-check"></i> Keyword optimization</div>
+                    <div class="feature"><i class="fas fa-check"></i> Skill enhancement suggestions</div>
+                    <div class="feature"><i class="fas fa-check"></i> ATS compatibility check</div>
+                </div>
+
+                <div class="role-cta">Improve Your Resume</div>
+            </a>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <h2 class="section-title animate-on-scroll">Why Choose ResumePulse?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-card-title">Advanced AI Technology</h3>
+                    <p class="feature-card-desc">Powered by state-of-the-art machine learning algorithms trained on thousands of resumes and job descriptions.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-card-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="feature-card-title">Lightning Fast Analysis</h3>
+                    <p class="feature-card-desc">Get detailed resume analysis and matching scores in seconds, not hours.</p>
+                </div>
+
+                <div class="feature-card animate-on-scroll">
+                    <div class="feature-card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="feature-card-title">Data Privacy & Security</h3>
+                    <p class="feature-card-desc">Your data is encrypted and never shared with third parties. We prioritize your privacy.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="testimonials">
+            <h2 class="section-title animate-on-scroll">What Our Users Say</h2>
+            <div class="testimonial-grid">
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">"ResumePulse helped us reduce our hiring time by 60%. The candidate matching is incredibly accurate!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SR</div>
+                        <div class="author-info">
+                            <h4>Sarah Johnson</h4>
+                            <p>HR Director, TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">"I landed my dream job after using the candidate mode to optimize my resume. The suggestions were spot on!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">MJ</div>
+                        <div class="author-info">
+                            <h4>Michael Chen</h4>
+                            <p>Software Engineer</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card animate-on-scroll">
+                    <p class="testimonial-text">"The insights we get from ResumePulse have transformed our recruitment strategy. Highly recommended!"</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">AR</div>
+                        <div class="author-info">
+                            <h4>Alex Rodriguez</h4>
+                            <p>Talent Acquisition Lead</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p class="footer-text">&copy; 2024 ResumePulse. All rights reserved.</p>
+            <p class="footer-text">Powered by Advanced NLP & Machine Learning</p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/soham-gujare/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="https://github.com/SohamGujare" class="social-link"><i class="fab fa-github"></i></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating particles
+        function createParticles() {
+            const container = document.getElementById('particles-container');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+
+                // Random properties
+                const size = Math.random() * 3 + 1;
+                const left = Math.random() * 100;
+                const animationDuration = Math.random() * 10 + 5;
+                const animationDelay = Math.random() * 5;
+
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${left}vw`;
+                particle.style.animationDuration = `${animationDuration}s`;
+                particle.style.animationDelay = `${animationDelay}s`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Scroll animation
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('animated');
+                }
+            });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            animateOnScroll();
+
+            window.addEventListener('scroll', animateOnScroll);
+        });
+    </script>
+</body>
+</html>
